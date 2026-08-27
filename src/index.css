@@ -1,0 +1,150 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+@import "tailwindcss";
+
+body {
+}
+
+@theme {
+  --color-bg-base: #f5fbef;
+  --color-bg-card: #2c322a;
+  --color-sidebar-button: #93fb6d;
+  --color-bg-muted: #eff6e9;
+  --color-bg-primary: #0e8727;
+  --color-bg-secondary: #f5fbef;
+  --color-bg-third: #becab8;
+  --color-bg-forth: #006b1b;
+  --color-bg-hover-primary: #086c0a;
+  --color-bg-input: #eaf0e3;
+  --color-forth-muted: #eaf0e3;
+  --color-bg-base-dark: #dee5d8;
+  --color-bg-social: #f5fbef;
+  --color-bg-whitish: #f0f4ef;
+  --color-success-subtle: #e8f5e9;
+  --color-text-primary: #171d16;
+  --color-text-secondary: #3f4a3c;
+  --color-text-tertiary: #93fb6d;
+  --color-text-muted: #dee5d8;
+  --color-text-third: #1e6d00;
+  --color-text-forth: #006b1b;
+  --color-placeholder: #6f7a6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  background-color: #f5fbef;
+  color: #151b16;
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+@keyframes quiz-check-animation {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes quiz-feedback-animation {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scoreboard-enter-animation {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes award-enter-animation {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) rotate(-20deg);
+  }
+
+  70% {
+    transform: scale(1.08) rotate(4deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes score-card-enter-animation {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quiz-check {
+  animation: quiz-check-animation 300ms ease-out both;
+}
+
+.quiz-feedback {
+  animation: quiz-feedback-animation 300ms ease-out both;
+}
+
+.scoreboard-enter {
+  animation: scoreboard-enter-animation 500ms ease-out both;
+}
+
+.award-enter {
+  animation: award-enter-animation 650ms ease-out 150ms both;
+}
+
+.score-card-enter {
+  animation: score-card-enter-animation 450ms ease-out 250ms both;
+}
+
+.score-card-delay {
+  animation-delay: 350ms;
+}
+
+/* Accessibility: system mein reduced motion enabled ho */
+@media (prefers-reduced-motion: reduce) {
+  .quiz-check,
+  .quiz-feedback,
+  .scoreboard-enter,
+  .award-enter,
+  .score-card-enter {
+    animation: none;
+  }
+}
